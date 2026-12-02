@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "node publish.mjs",
+  "outputDirectory": "dist",
+  "headers": [
+    {"source": "/(.*)", "headers": [{"key": "Referrer-Policy", "value": "no-referrer"}]}
+  ]
+}

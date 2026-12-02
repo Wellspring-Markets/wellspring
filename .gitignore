@@ -1,0 +1,26 @@
+node_modules/
+.env*
+.vercel/
+out/
+
+.local-preview/
+
+# Local signing and settlement data
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.keystore
+wallets/
+private/
+*envelope*.json*
+*signed*.json*
+gift-week-review*.json*
+*.env
+*.env.*
+
+contracts/Wellspring*.sol
+*.bin
+ops/*receipts*.json
+ops/*vault*.json

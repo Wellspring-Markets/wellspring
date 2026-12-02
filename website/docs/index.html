@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181511">
+  <meta name="description" content="{{description}}">
+  <title>{{title}} · Wellspring docs</title>
+  <link rel="icon" href="/assets/brands/wellspring-icon.png">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script defer src="/docs/docs.js"></script>
+  {{apiScripts}}
+  <link rel="stylesheet" href="/app/shell.css">
+  <link rel="stylesheet" href="/app/nav.css">
+  <script type="module" src="/app/shell.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reading">Skip to content</a>
+  <header class="app-bar" data-section="{{headerSection}}"></header>
+  <div class="book">
+    {{navigation}}
+    <main id="reading" class="{{pageClass}}" tabindex="-1">{{article}}</main>
+  </div>
+</body>
+</html>

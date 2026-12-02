@@ -1,0 +1,41 @@
+{
+  "creatorPremiumBps": 0,
+  "samples": [
+    {
+      "activeLpPips": "0",
+      "hypeVolume": "2000000000000000000",
+      "hookCreator": "32000000000000000",
+      "seedHype": "0",
+      "treasuryDelta": "12800000000000000",
+      "creatorDelta": "0",
+      "vaultDelta": "19200000000000000"
+    },
+    {
+      "activeLpPips": "0",
+      "hypeVolume": "1002735510519118228",
+      "hookCreator": "16043768168305892",
+      "seedHype": "0",
+      "treasuryDelta": "6417507267322356",
+      "creatorDelta": "0",
+      "vaultDelta": "9626260900983536"
+    },
+    {
+      "activeLpPips": "3000",
+      "hypeVolume": "2000000000000000000",
+      "hookCreator": "26000000000000000",
+      "seedHype": "5896576553331316",
+      "treasuryDelta": "12758630621332526",
+      "creatorDelta": "0",
+      "vaultDelta": "19137945931998790"
+    },
+    {
+      "activeLpPips": "3000",
+      "hypeVolume": "1917387190676735305",
+      "hookCreator": "24926033478797559",
+      "seedHype": "0",
+      "treasuryDelta": "9970413391519023",
+      "creatorDelta": "0",
+      "vaultDelta": "14955620087278536"
+    }
+  ]
+}

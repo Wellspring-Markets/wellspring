@@ -1,0 +1,8 @@
+{
+  "name": "wellspring-release-packaging",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/client": "18.13.0"
+  }
+}

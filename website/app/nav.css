@@ -1,0 +1,60 @@
+.site-links {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+}
+.site-links::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 50%;
+  width: var(--tab-width, 0);
+  height: 32px;
+  border-radius: 6px;
+  transform: translate(var(--tab-x, 0), -50%);
+  background: #302923;
+  opacity: 0;
+  pointer-events: none;
+}
+.site-links.has-highlight::before { opacity: 1; }
+.site-links > a {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: clamp(8px, .9vw, 14px);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-links > a:is(:hover,[aria-current]) { color: var(--ink); text-decoration: none; }
+.site-links > a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 5px 0;
+  height: 2px;
+  background: var(--clay);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-links::before { transition: transform 220ms cubic-bezier(.2,.8,.2,1), width 220ms ease-out, opacity 140ms; }
+  .site-links > a[aria-current]::after { view-transition-name: nav-current; }
+  ::view-transition-group(nav-current) { animation-duration: 220ms; }
+}
+@media(max-width:940px) {
+  .site-links { justify-content: space-between; width: 100%; gap: 0; }
+  .site-links > a { padding-inline: clamp(4px, 1.6vw, 12px); }
+}
+@media(max-width:400px) {
+  .site-links > a { font-size: 13px; padding-inline: 1px; }
+}
+
+@media(max-width:360px) {
+  .site-links > a[href="/launch/"] { max-width:8ch; white-space:normal; text-align:center; }
+}

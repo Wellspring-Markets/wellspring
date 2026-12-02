@@ -1,0 +1,504 @@
+{
+  "LaunchpadRegistry": [
+    {
+      "type": "function",
+      "name": "FACTORY",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "get",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "LENS",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "POOL_MANAGER",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "ROUTER",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ],
+  "LaunchFactory": [
+    {
+      "type": "function",
+      "name": "getConfig",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cfg",
+          "type": "tuple",
+          "internalType": "struct LaunchFactory.LaunchConfig",
+          "components": [
+            {
+              "name": "moduleSetId",
+              "type": "uint256"
+            },
+            {
+              "name": "quote",
+              "type": "address"
+            },
+            {
+              "name": "baseSupply",
+              "type": "uint256"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24"
+            },
+            {
+              "name": "startTick",
+              "type": "int24"
+            },
+            {
+              "name": "graduationTicks",
+              "type": "uint24"
+            },
+            {
+              "name": "lpLineTicks",
+              "type": "uint24"
+            },
+            {
+              "name": "totalFeePips",
+              "type": "uint24"
+            },
+            {
+              "name": "totalFeeMinPips",
+              "type": "uint24"
+            },
+            {
+              "name": "protocolFeePips",
+              "type": "uint24"
+            },
+            {
+              "name": "lpFeePips",
+              "type": "uint24"
+            },
+            {
+              "name": "earlyBuyFeeStartPips",
+              "type": "uint24"
+            },
+            {
+              "name": "earlyBuyFeeWindow",
+              "type": "uint32"
+            },
+            {
+              "name": "liquidityPolicy",
+              "type": "address"
+            },
+            {
+              "name": "liquiditySealed",
+              "type": "bool"
+            },
+            {
+              "name": "streamDuration",
+              "type": "uint32"
+            },
+            {
+              "name": "pushBountyBps",
+              "type": "uint16"
+            },
+            {
+              "name": "pushFloor",
+              "type": "uint128"
+            },
+            {
+              "name": "enabled",
+              "type": "bool"
+            },
+            {
+              "name": "exists",
+              "type": "bool"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "launch",
+      "inputs": [
+        {
+          "name": "p",
+          "type": "tuple",
+          "internalType": "struct LaunchFactory.LaunchParams",
+          "components": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "symbol",
+              "type": "string"
+            },
+            {
+              "name": "metadataURI",
+              "type": "string"
+            },
+            {
+              "name": "profile",
+              "type": "tuple",
+              "internalType": "struct LaunchToken.Profile",
+              "components": [
+                {
+                  "name": "logo",
+                  "type": "string"
+                },
+                {
+                  "name": "description",
+                  "type": "string"
+                },
+                {
+                  "name": "socials",
+                  "type": "tuple",
+                  "internalType": "struct LaunchToken.Socials",
+                  "components": [
+                    {
+                      "name": "telegram",
+                      "type": "string"
+                    },
+                    {
+                      "name": "twitter",
+                      "type": "string"
+                    },
+                    {
+                      "name": "discord",
+                      "type": "string"
+                    },
+                    {
+                      "name": "website",
+                      "type": "string"
+                    },
+                    {
+                      "name": "extra",
+                      "type": "string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "configId",
+              "type": "uint256"
+            },
+            {
+              "name": "supply",
+              "type": "uint256"
+            },
+            {
+              "name": "salt",
+              "type": "bytes32"
+            },
+            {
+              "name": "feeRecipients",
+              "type": "address[]"
+            },
+            {
+              "name": "feeShares",
+              "type": "uint16[]"
+            },
+            {
+              "name": "firstBuyAmount",
+              "type": "uint256"
+            },
+            {
+              "name": "firstBuyMinOut",
+              "type": "uint256"
+            },
+            {
+              "name": "permit",
+              "type": "tuple",
+              "internalType": "struct LaunchFactory.Permit",
+              "components": [
+                {
+                  "name": "deadline",
+                  "type": "uint256"
+                },
+                {
+                  "name": "v",
+                  "type": "uint8"
+                },
+                {
+                  "name": "r",
+                  "type": "bytes32"
+                },
+                {
+                  "name": "s",
+                  "type": "bytes32"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "name": "poolId",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "payable"
+    },
+    {
+      "type": "function",
+      "name": "launchEnabled",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "launchFee",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "predictTokenAddress",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32"
+        },
+        {
+          "name": "configId",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ],
+  "LaunchHook": [
+    {
+      "type": "function",
+      "name": "claim",
+      "inputs": [
+        {
+          "name": "poolId",
+          "type": "bytes32"
+        },
+        {
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "poolKey",
+      "inputs": [
+        {
+          "name": "poolId",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct PoolKey",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address"
+            },
+            {
+              "name": "currency1",
+              "type": "address"
+            },
+            {
+              "name": "fee",
+              "type": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ],
+  "LaunchRouter": [
+    {
+      "type": "function",
+      "name": "swapExactIn",
+      "inputs": [
+        {
+          "name": "s",
+          "type": "tuple",
+          "internalType": "struct LaunchRouter.ExactIn",
+          "components": [
+            {
+              "name": "key",
+              "type": "tuple",
+              "internalType": "struct PoolKey",
+              "components": [
+                {
+                  "name": "currency0",
+                  "type": "address"
+                },
+                {
+                  "name": "currency1",
+                  "type": "address"
+                },
+                {
+                  "name": "fee",
+                  "type": "uint24"
+                },
+                {
+                  "name": "tickSpacing",
+                  "type": "int24"
+                },
+                {
+                  "name": "hooks",
+                  "type": "address"
+                }
+              ]
+            },
+            {
+              "name": "zeroForOne",
+              "type": "bool"
+            },
+            {
+              "name": "amountIn",
+              "type": "uint128"
+            },
+            {
+              "name": "minAmountOut",
+              "type": "uint128"
+            },
+            {
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountOut",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable"
+    }
+  ],
+  "LaunchLens": [
+    {
+      "type": "function",
+      "name": "creatorClaimable",
+      "inputs": [
+        {
+          "name": "hook",
+          "type": "address"
+        },
+        {
+          "name": "poolId",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}

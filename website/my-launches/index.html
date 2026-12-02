@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151310">
+  <meta name="description" content="View the vaults and creator payouts for your Wellspring tokens.">
+  <title>My launches · Wellspring</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brands/wellspring-icon.png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/my-launches/creator.css">
+  <link rel="stylesheet" href="/app/shell.css">
+  <script defer src="/assets/vendor/motion-12.23.24.js"></script>
+  <script type="module" src="/app/shell.js"></script>
+  <script type="module" src="/my-launches/app.js"></script>
+  <link rel="stylesheet" href="/app/nav.css">
+</head>
+<body>
+  <a class="skip" href="#portfolio">Skip to my launches</a>
+  <div class="shell">
+    <header class="app-bar" data-section="creator"></header>
+    <main id="portfolio">
+      <div class="creator-head"><div><h1>My launches</h1><p>Vault balances and creator fees for tokens you launched on Wellspring.</p></div><button id="reload" type="button" hidden>Refresh ↻</button></div>
+      <section id="account-state"><h2 id="state-title">Checking your wallet…</h2><p id="state-note" role="status"></p><button id="connect" class="creator-action" hidden>Sign in</button><a class="creator-action" href="/launch/" id="first-launch" hidden>Launch a token →</a></section>
+      <div id="launches"></div><p id="snapshot"></p>
+      <noscript>Enable JavaScript to view your launches.</noscript>
+    </main>
+  </div>
+</body>
+</html>

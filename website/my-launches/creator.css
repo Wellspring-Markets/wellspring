@@ -1,0 +1,26 @@
+[hidden]{display:none!important}
+#portfolio{width:min(100% - 20px,1120px);margin:clamp(24px,5vw,80px) auto 72px}
+.creator-head{display:flex;justify-content:space-between;align-items:end;gap:14px;border-bottom:1px solid var(--rule);padding:0 0 22px}
+.creator-head h1{font-size:clamp(40px,5vw,70px);line-height:1.02;font-weight:500;letter-spacing:-.04em;margin:0}
+.creator-head p,#state-note,#snapshot,.creator-fee p{color:var(--muted)}
+.creator-head p{margin:12px 0 0}#reload,.creator-token a{color:var(--clay);cursor:pointer}
+#account-state{padding:32px 0}#state-title,.creator-token h2{font-size:clamp(24px,3vw,36px)}
+.creator-action{display:inline-block;padding:10px 19px;border-radius:var(--control-radius);background:var(--clay);color:var(--ground);text-decoration:none;cursor:pointer;font-weight:550}
+.creator-token{margin:18px 0;padding:clamp(16px,2.8vw,32px);border:1px solid var(--rule);border-radius:16px;background:#201a15;overflow-wrap:anywhere}
+.creator-token h2 a{color:var(--ink);text-decoration:none}.creator-token h2 a:hover{text-decoration:underline}
+.creator-token .ticker{color:var(--clay);margin:5px 0 18px;font-size:14px}
+.creator-token dl{gap:18px}.creator-token dd{font-size:clamp(20px,2.6vw,34px)}
+.creator-fee{border-top:1px solid var(--rule);margin-top:12px;padding-top:15px}.creator-fee h3{font-size:15px;font-weight:500;line-height:1.4;letter-spacing:0}.creator-fee p{margin:5px 0}
+.creator-fee strong{font-size:20px;font-weight:500}.creator-fee button{margin:8px 0}#snapshot{font-size:13px}
+@media(max-width:700px){#portfolio{width:100%}.creator-token dl{gap:0}.creator-token dd{text-align:right}.creator-head{align-items:start}}
+
+.creator-budget form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px;margin-top:16px}
+.creator-budget label{display:grid;gap:6px;color:var(--cream, #eee2d0)}
+.creator-budget input{min-width:0;width:100%;padding:.65em;background:#211b16;color:inherit;border:1px solid var(--rule);border-radius:6px;font:inherit}
+.creator-budget form p,.budget-actions{grid-column:1/-1}
+.budget-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.creator-budget .staking-settings{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+.staking-settings h3{grid-column:1/-1}.staking-settings button{align-self:end;justify-self:start}
+
+.creator-fee p:empty{display:none}

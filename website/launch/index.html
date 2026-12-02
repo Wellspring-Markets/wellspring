@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151310">
+  <meta name="description" content="Launch a token on Wellspring with a dedicated reserve and liquidity vault on Elysium.">
+  <title>Launch a token · Wellspring</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brands/wellspring-icon.png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/launch/launch.css">
+  <link rel="stylesheet" href="/app/shell.css">
+  <script defer src="/assets/vendor/motion-12.23.24.js"></script>
+  <script type="module" src="/app/shell.js"></script>
+  <script type="module" src="/launch/app.js"></script>
+  <link rel="stylesheet" href="/app/select.css">
+  <script type="module" src="/app/select.js"></script>
+  <link rel="stylesheet" href="/app/nav.css">
+</head>
+<body>
+  <a class="skip" href="#launch-form">Skip to token details</a>
+  <div class="shell">
+    <header class="app-bar" data-section="launch"></header>
+    <main class="workspace">
+      <div class="page-title">
+        <h1>Launch a token</h1>
+      </div>
+      <div class="columns">
+        <form id="launch-form">
+          <fieldset id="fields">
+          <fieldset id="identity">
+            <legend tabindex="-1">Token details</legend>
+            <div class="field-pair">
+              <label>Token name<input name="tokenName" required placeholder="e.g. Elysian Olive" autocomplete="off"></label>
+              <label>Ticker<input name="ticker" required placeholder="e.g. OLIVE" spellcheck="false" autocomplete="off"></label>
+            </div>
+            <label>Description <small>Optional</small><textarea name="description" rows="2" placeholder="What is your token for?"></textarea></label>
+            <label for="logo-file">Token logo <small>Optional</small></label>
+            <input id="logo-file" type="file" name="logoFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="logo-help logo-note">
+            <p class="hint" id="logo-help">PNG, JPG, WebP or GIF up to 2 MB. Animated images use a still frame.</p>
+            <div class="logo-feedback"><span id="logo-note" role="status"></span><button id="remove-logo" type="button" hidden>Remove file</button></div>
+            <details>
+              <summary>Image link &amp; socials</summary>
+              <label>Image link (instead of a file)<input name="logo" placeholder="https:// or ipfs://" type="url"></label>
+              <label>Website<input name="website" type="url" placeholder="https://"></label>
+              <div class="field-pair"><label>X profile<input name="twitter" type="url" placeholder="https://x.com/"></label><label>Telegram<input name="telegram" type="url" placeholder="https://t.me/"></label></div>
+              <label>Discord<input name="discord" type="url" placeholder="https://discord.gg/"></label>
+            </details>
+          </fieldset>
+          <fieldset id="market">
+            <legend tabindex="-1">Trading fee</legend>
+            <div class="fee-panel">
+              <div class="fee-heading">
+                <label for="fee-slider">Fee per trade</label>
+                <strong id="review-fee-rate"></strong>
+                <p class="fee-context" role="status"><span id="fee-rate">Loading fees…</span><span id="fee-basis" hidden> per 100 HYPE traded</span></p>
+              </div>
+              <div id="policy-picker" hidden>
+                <input id="fee-slider" type="range" min="0" max="1" step="1" value="0">
+                <div id="fee-stops"></div>
+              </div>
+              <div id="fee-breakdown" hidden>
+                <div class="split-heading">
+                  <h2>Fee split</h2>
+                  <div id="fee-phase" role="group" aria-label="Preview fee split by pool stage">
+                    <button type="button" value="launch" aria-pressed="true">At launch</button>
+                    <button type="button" value="active" aria-pressed="false">Pool fees active</button>
+                  </div>
+                </div>
+                <div id="fee-bar" aria-hidden="true"></div>
+                <dl id="shares" aria-label="HYPE per recipient on a 100 HYPE trade"></dl>
+                <p class="hint">Pool liquidity is shown in HYPE equivalents.</p>
+              </div>
+              <p id="policy-status" role="status"></p>
+            </div>
+            <section class="opening" aria-labelledby="first-buy-title">
+              <h2 id="first-buy-title">First buy <small>Optional</small></h2>
+              <div class="buy-amount"><label for="first-buy">Amount</label><span id="buy-balance"></span><span class="buy-unit">HYPE</span>
+                <input id="first-buy" name="firstBuy" inputmode="decimal" placeholder="0" autocomplete="off" aria-describedby="buy-estimate buy-protection">
+              </div>
+              <p id="buy-estimate" class="hint" role="status">Leave empty to launch without buying.</p>
+              <p id="buy-protection" class="hint" hidden>The launch fails if your first buy would receive less than 99% of the estimated tokens.</p>
+            </section>
+          </fieldset>
+          </fieldset>
+          <section id="review" hidden aria-labelledby="review-title">
+            <h2 id="review-title" tabindex="-1">Review launch</h2>
+            <dl id="review-rows"></dl>
+            <div id="review-fee-details"></div>
+            <p id="review-gas-note" class="hint">Network gas is additional. Confirm the final amount in your wallet.</p>
+          </section>
+          <p id="status" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button class="primary" id="submit" type="submit">Review launch <span aria-hidden="true">→</span></button>
+            <button id="edit" type="button" hidden>Edit details</button>
+          </div>
+          <noscript>Enable JavaScript to review and submit your launch.</noscript>
+        </form>
+        <aside aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Token preview</h2>
+          <div class="preview-card">
+            <div class="art"><img src="/assets/panel-launch.jpg" alt="" width="1672" height="941"></div>
+            <div class="preview-body">
+              <img id="preview-logo" hidden alt="" referrerpolicy="no-referrer" width="48" height="48">
+              <h3 id="preview-name">Your token</h3>
+              <p id="preview-symbol"></p>
+              <p id="preview-description" hidden></p>
+              <dl class="specs"><div><dt>Market</dt><dd>HYPE · Elysium</dd></div><div><dt>Total supply</dt><dd>1 billion tokens</dd></div><div><dt>Trading fee</dt><dd id="preview-fee">Checking…</dd></div><div><dt>Opening buy</dt><dd id="preview-buy">None</dd></div><div class="total"><dt>You send before gas</dt><dd id="preview-total">Checking…</dd></div></dl>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

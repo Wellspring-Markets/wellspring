@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 266" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">Creator fees flow through the Wellspring vault</title>
+<desc id="flow-desc">The vault uses claimed HYPE for reserve purchases and pairs HYPE with purchased tokens in its locked position.</desc>
+<defs>
+  <linearGradient id="clay" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1ae75"/><stop offset="1" stop-color="#b45c30"/></linearGradient>
+  <path id="leaf" d="M-10 6Q-6-7 11-8Q8 5-10 6ZM-9 5 9-7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <pattern id="rim" width="13" height="6" patternUnits="userSpaceOnUse"><path d="M0 5h8V1H4v2h9" fill="none" stroke="#392116" stroke-width="1.4"/></pattern>
+</defs>
+<g class="flow-track">
+  <path d="M23 134H76M156 134H218"/>
+  <path d="M218 134C257 134 243 56 283 56H326Q342 56 342 76"/>
+  <path d="M218 134C251 134 253 167 290 167H323Q345 167 351 194"/>
+</g>
+<g class="streams">
+  <path class="stream" d="M23 134H76M156 134H218"/>
+  <g data-branch="reserve"><g class="flow-coin reserve-coin"><circle r="4.7" fill="#efb382"/><use href="#leaf" color="#492917" transform="scale(.34)"/></g><path class="stream" d="M218 134C257 134 243 56 283 56H326Q342 56 342 76"/></g>
+  <g data-branch="pool"><g class="flow-coin pool-coin"><circle r="4.7" fill="#efb382"/><use href="#leaf" color="#492917" transform="scale(.34)"/></g><path class="stream" d="M218 134C251 134 253 167 290 167H323Q345 167 351 194"/></g>
+</g>
+<g fill="url(#clay)" stroke="#21150f" stroke-width="1.8">
+  <path d="M97 102C78 89 70 108 83 124L96 139l5-6c-15-14-24-28-16-28l12 6ZM137 102c19-13 27 6 14 22l-13 15-5-6c15-14 24-28 16-28l-12 6Z"/>
+  <path d="M94 87h46v8h-7v12c0 9 18 13 18 31 0 17-14 29-26 39v5h9v5h-35v-5h9v-5c-11-9-26-22-26-39 0-18 18-22 18-31V95h-6Z"/>
+  <path d="M88 126q29 8 57 0v7q-29 8-57 0Z" fill="url(#rim)"/>
+  <use href="#leaf" transform="translate(116 150) scale(1.1)" color="#452317"/>
+  <g transform="translate(333 91)"><path d="M-16-7q-18-11-18 3t20 17l-1-6q-19-8-13-13l11 5ZM23-7q18-11 18 3T21 13l1-6q19-8 13-13L24-1Z"/><path d="M-14-17h38v6h-5v6c0 5 11 10 11 22 0 14-10 23-17 29l4 3v4H-7v-4l4-3c-8-6-17-15-17-29 0-12 11-17 11-22v-6h-5Z"/><use href="#leaf" transform="translate(5 19)" color="#452317"/></g>
+  <path d="M329 198c9 25 27 35 51 37v6l-18 3v3h50v-3l-18-3v-6c24-2 43-12 51-37Z"/>
+  <ellipse cx="387" cy="198" rx="59" ry="10"/><ellipse cx="387" cy="198" rx="53" ry="6" fill="#24170f"/>
+  <ellipse class="ring" cx="387" cy="199" rx="38" ry="4" stroke="#e19b62" fill="none"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="13" fill="#ead6c0">
+  <text x="117" y="211" text-anchor="middle">Fee vault</text>
+  <text x="367" y="49">Reserve</text><text x="385" y="169">Locked pool</text>
+</g>
+<g font-family="Arial,sans-serif" fill="#e4a575" font-size="12">
+  <text id="reserve-share" x="367" y="67"></text>
+  <text id="pool-share" x="386" y="184"></text>
+</g>
+<g fill="#e3a070"><circle cx="218" cy="134" r="4"/><circle cx="24" cy="134" r="3"/></g>
+</svg>

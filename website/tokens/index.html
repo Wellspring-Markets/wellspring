@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151310">
+  <meta name="description" content="Explore tokens launched on Wellspring, their reserves, and their markets on Elysium.">
+  <title>Token listings · Wellspring</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brands/wellspring-icon.png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/tokens/tokens.css">
+  <link rel="stylesheet" href="/app/shell.css">
+  <link rel="stylesheet" href="/app/select.css">
+  <script type="module" src="/app/select.js"></script>
+  <script defer src="/assets/vendor/motion-12.23.24.js"></script>
+  <script type="module" src="/app/shell.js"></script>
+  <script type="module" src="/tokens/app.js"></script>
+  <link rel="stylesheet" href="/app/nav.css">
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to listings</a>
+  <div class="shell">
+    <header class="app-bar" data-section="tokens"></header>
+    <main id="directory" tabindex="-1">
+      <section class="directory" aria-labelledby="list-title">
+        <div class="directory-head">
+          <div class="market-title"><h1 id="list-title">Token markets</h1><span id="count"></span></div>
+          <div class="market-tools">
+            <div class="sort-field"><label for="sort">Sort by</label>
+              <select id="sort"><option value="cap">Market cap</option><option value="volume">24h volume</option><option value="change">24h change</option><option value="new">Newest</option></select>
+            </div>
+            <div class="currency" role="group" aria-label="Display currency"><button type="button" data-unit="USD" aria-pressed="false" disabled>USD</button><button type="button" data-unit="HYPE" aria-pressed="true">HYPE</button></div>
+            <button id="refresh" type="button" aria-label="Refresh markets" title="Refresh markets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
+          </div>
+        </div>
+        <p role="status" id="status">Reading the Wellspring factory…</p>
+        <noscript>Enable JavaScript to load current listings from Elysium.</noscript>
+        <div id="results" hidden>
+          <table>
+            <thead><tr><th scope="col" class="rank">#</th><th scope="col">Token</th><th scope="col" class="pair">Pair</th><th scope="col" class="trend">Last 24h</th><th scope="col" class="cap">Market cap</th><th scope="col" class="volume">24h volume</th><th scope="col" class="reserve">Reserve held</th><th scope="col" class="cycles">Vault cycles</th></tr></thead>
+            <tbody id="tokens"></tbody>
+          </table>
+        </div>
+        <div class="list-footer">
+          <small id="snapshot"></small>
+          <button id="older" type="button" hidden>Show more tokens</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

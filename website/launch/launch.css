@@ -1,0 +1,144 @@
+[hidden] {display:none !important}
+.wordmark {text-decoration:none}
+.network {justify-self:end; display:flex;align-items:center;gap:8px;font-size:14px}
+.network::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--clay)}
+.workspace {width:min(100% - 32px,1136px);margin:clamp(30px,5vw,84px) auto 80px}
+.page-title {margin-bottom:clamp(28px,3.5vw,52px)}
+h1 {margin:0;font-size:clamp(52px,6vw,88px);font-weight:500;letter-spacing:-.07em;line-height:1.02}
+.page-title p {color:var(--muted);max-width:53ch;margin:15px 0 0;font-size:clamp(16px,1.4vw,20px);text-wrap:pretty}
+.columns {display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(36px,6.6vw,104px);align-items:start}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend,aside h2,#review-title {font-size:24px;line-height:1.3;letter-spacing:-.04em;font-weight:500;padding:0;margin:0 0 18px}
+label {display:block;font-size:14px;font-weight:500;margin-bottom:17px}
+small,.hint,details p {font-size:13px;font-weight:400;color:var(--muted)}
+small {margin-left:.4em}
+input,textarea,select {display:block;width:100%;margin-top:7px;background:#211c18;color:var(--ink);border:1px solid var(--rule);border-radius:8px;font:inherit;font-size:16px;padding:12px 14px}
+input::placeholder,textarea::placeholder {color:#ab9989}
+textarea {resize:vertical;min-height:80px}
+.field-pair {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+details {border-top:1px solid var(--rule)}
+details:last-child {border-bottom:1px solid var(--rule)}
+summary {padding:16px 2px;cursor:pointer;list-style:none;font-weight:500}
+summary::-webkit-details-marker {display:none}
+summary {position:relative; padding-right:32px}
+summary::before, summary::after {position:absolute; content:''; right:4px; top:50%; width:12px; height:2px; background:var(--clay); pointer-events:none}
+summary::after {transform:rotate(90deg); transition:transform 180ms ease}
+details[open] > summary::after {transform:rotate(0deg)}
+details[data-motion="closing"] > summary::after {transform:rotate(90deg)}
+details[data-motion] {overflow:hidden; box-sizing:border-box}
+@media (prefers-reduced-motion: reduce) {summary::after {transition:none}}
+details p {margin:0 0 18px}
+.actions {display:flex;gap:14px;align-items:center;margin:22px 0 0}
+button {cursor:pointer}
+button:disabled {cursor:wait}
+.primary {background:var(--clay);color:var(--ground);border-radius:var(--control-radius);padding:11px 18px;font-weight:600}
+.primary span {margin-left:10px}
+#status {color:var(--clay);overflow-wrap:anywhere}
+#status:empty {display:none}
+.preview-card {background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.art {background:#170f0c;overflow:hidden}
+.art img {width:100%;height:clamp(165px,15vw,230px);display:block;object-fit:cover;object-position:76% 46%}
+.preview-body {padding:clamp(18px,2.1vw,32px);overflow-wrap:anywhere}
+#preview-logo {float:right;object-fit:cover;border-radius:50%}
+#preview-symbol {color:var(--clay);margin:0 0 7px;font-size:13px;letter-spacing:.08em}
+#preview-name {line-height:1.08;font-size:clamp(30px,3vw,50px)}
+#preview-description {color:var(--muted);white-space:pre-line}
+dl {display:block;margin-top:20px}
+dl>div {display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0}
+dt,dd {font-size:14px;letter-spacing:0;line-height:1.5;margin:0}
+dd {text-align:right;overflow-wrap:anywhere;min-width:0}
+@media(max-width:740px){
+  .workspace {width:min(100% - 16px,550px)}
+  .columns {grid-template-columns:1fr;gap:36px}
+  .art img {height:185px}
+  .network {font-size:12px}
+}
+@media(max-width:430px){.field-pair {grid-template-columns:1fr 0.75fr;gap:9px}details .field-pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.workspace{animation:arrive .22s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+.fee-table {width:100%;border-collapse:collapse;font-size:14px}
+.fee-table th,.fee-table td {padding:6px 0;text-align:right;border-bottom:1px solid var(--rule)}
+.fee-table th:first-child {text-align:left}
+legend:focus{outline:none}
+.intro{margin:0 0 17px;color:var(--muted);font-size:14px}
+select{display:block;width:100%;background:#211c18;color:var(--ink);border:1px solid var(--rule);border-radius:8px;font:inherit;padding:11px 9px;margin-top:6px}
+.fee-box{border:1px solid var(--rule);padding:clamp(15px,2vw,24px);border-radius:12px;background:var(--panel);margin-bottom:14px}
+.fee-title{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.fee-title label{margin:0;font-size:12px;color:var(--muted)}
+.fee-title small{margin:0}.fee-title strong{display:block;font-size:clamp(32px,4vw,46px);font-weight:500;line-height:1.12}
+.allocation{display:flex;gap:3px;margin:19px 0 12px}.allocation i{height:5px;border-radius:2px;background:#e5a06e}.allocation i:nth-child(2){background:#bfbea0}.allocation i:nth-child(3){background:#be8978}.allocation i:nth-child(4){background:#ddc08c}.allocation i:nth-child(5){background:#af927e}
+.shares{margin:0}.shares>div{padding:4px 0;border:0}.shares dd{font-variant-numeric:tabular-nums}
+#policy-status:empty{display:none}#policy-status{font-size:13px;color:var(--muted)}
+.opening{margin-top:24px}.opening h2{font-size:24px;margin:0 0 7px}
+.range-label{margin:0 0 5px;font-size:13px}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:0 0 16px}
+input[type=range]{appearance:auto;accent-color:var(--clay);width:100%;padding:0;margin:0;height:26px}
+.total dd{color:var(--clay);font-weight:600}.market-link{color:var(--clay)}
+@media(min-width:741px){aside{position:sticky;top:22px}}
+@media(max-width:430px){.fee-title{align-items:start}.fee-title label{max-width:58%}.actions{flex-wrap:wrap}}
+
+.skip:not(:focus){clip-path:inset(50%)}
+
+label[for="logo-file"] {margin-bottom:0}
+#logo-file {padding:6px; max-width:100%; min-width:0}
+#logo-file::file-selector-button {padding:8px 12px; margin-right:10px; border:0; border-radius:4px; background:var(--clay); color:var(--ground); font:inherit; cursor:pointer}
+#logo-help {margin:6px 0}
+.logo-feedback {display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:14px}
+#remove-logo {padding:8px 0; background:transparent; color:var(--clay); text-decoration:underline}
+
+.fee-box details {margin-top:12px;border-bottom:0}
+#policy-status:empty {display:none}
+.opening h2 {display:flex;align-items:baseline;gap:10px}
+.opening h2 small {margin:0;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:normal}
+.buy-amount {display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 10px;padding:14px 16px 12px;background:#211c18;border:1px solid var(--rule);border-radius:8px}
+.buy-amount label,#buy-balance {margin:0;color:var(--muted);font-size:13px}
+.buy-unit {font-size:14px}
+.buy-amount input {grid-column:1/-1;margin:0;border:0;background:none;padding:0;outline:none;color:var(--ink);font:600 38px/1.2 "Cormorant Garamond",Georgia,serif}
+.buy-amount input:focus {outline:none}
+#buy-estimate {margin:8px 0 12px}
+
+#market {margin-top:clamp(28px,4vw,44px)}
+.fee-box:has(#fee-rate[hidden]):has(#policy-status:empty) {border:0;background:none;padding:0}
+#review-rows dd {min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+
+/* Fee preview */
+.fee-panel {
+  container-type:inline-size; padding:clamp(16px,2.4vw,26px); border:1px solid var(--rule);
+  border-radius:10px; background:var(--panel);
+}
+.fee-heading,.split-heading {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fee-heading {gap:4px 12px;align-items:baseline}
+.fee-heading label {margin:0;color:var(--ink);font-size:16px}
+.fee-context {margin:0;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#policy-picker {width:100%;margin-top:4px}
+#fee-slider {display:block;width:100%;height:32px;margin:0;cursor:pointer}
+#fee-stops {display:flex;justify-content:space-between}
+#fee-stops button {padding:0 3px;min-height:26px;min-width:28px;background:transparent;color:var(--muted);border:0}
+#fee-stops button[aria-pressed=true] {color:var(--clay)}
+#fee-breakdown {margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.split-heading h2 {margin:0;font:600 21px/1.2 "Cormorant Garamond",Georgia,serif}
+#fee-phase {display:inline-flex;max-width:100%;padding:2px;border:1px solid var(--rule);border-radius:5px}
+#fee-phase button {padding:7px 10px;min-height:34px;background:transparent;color:var(--muted);border-radius:3px;font:inherit;font-size:13px;line-height:1.2}
+#fee-phase button[aria-pressed=true] {background:var(--surface);color:var(--ink)}
+#fee-bar {display:flex;height:16px;overflow:hidden;border-radius:3px;background:var(--ground);margin:16px 0 12px}
+#fee-bar > span {background:var(--share-color);height:100%}
+:is(#fee-bar,#shares) > :nth-child(1) {--share-color:oklch(76% .107 57)}
+:is(#fee-bar,#shares) > :nth-child(2) {--share-color:oklch(83% .045 85)}
+:is(#fee-bar,#shares) > :nth-child(3) {--share-color:oklch(73% .08 145)}
+:is(#fee-bar,#shares) > :nth-child(4) {--share-color:oklch(66% .073 28)}
+:is(#fee-bar,#shares) > :nth-child(5) {--share-color:oklch(70% .062 232)}
+:is(#fee-bar,#shares) > :nth-child(6) {--share-color:oklch(60% .012 70)}
+#shares {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0}
+#shares > div {display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 0;border:0;border-bottom:1px solid var(--rule);font-size:14px}
+#shares dt {color:var(--muted);font:inherit}
+#shares dt::before {content:'';display:inline-block;width:8px;height:8px;background:var(--share-color);margin-right:7px}
+#shares dd {margin:0;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fee-panel .hint,#policy-status {margin:12px 0 0;line-height:1.45}
+@container (max-width:490px) {#shares {grid-template-columns:1fr}}
+@container (max-width:310px) {.split-heading {gap:8px}}
+@media(prefers-reduced-motion:no-preference) {#fee-bar > span {transition:width 180ms ease-out}}
+
+#review-fee-rate {display:none}
+#review #review-fee-rate {display:inline;font-size:16px;font-weight:500}
+#review .fee-heading label,#review #policy-picker {display:none}
+#review-fee-details {margin-block:16px}
+

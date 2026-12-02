@@ -1,0 +1,41 @@
+{
+  "factory": "0x252DDF12538FF57A624EB20EAa58D85c682a2FbE",
+  "block": 13897202,
+  "timestamp": "2026-11-30T18:49:52.000Z",
+  "feePolicyVersion": 2,
+  "budgetVersion": 1,
+  "stakingVersion": 1,
+  "chamberVersion": 1,
+  "chamberKinds": [
+    1,
+    2
+  ],
+  "previousFactories": [
+    {
+      "factory": "0x81D60De510975667cAA28802a3039234d85295C1",
+      "block": 11206176,
+      "timestamp": "2026-11-26T20:55:17.000Z"
+    },
+    {
+      "factory": "0x061918e72b8B026269403BeD37875eb68044Dfc7",
+      "block": 13161347,
+      "timestamp": "2026-11-29T20:39:55.000Z",
+      "feePolicyVersion": 2
+    },
+    {
+      "factory": "0xF76863e2dFcF4F65A9d420BB5bCA62f826AF9948",
+      "block": 13294161,
+      "timestamp": "2026-11-30T00:42:29.000Z",
+      "feePolicyVersion": 2,
+      "budgetVersion": 1
+    },
+    {
+      "factory": "0x44b7969a12083f086e93D6c7De5B90d75bCb1b1B",
+      "block": 13310690,
+      "timestamp": "2026-11-30T01:12:45.000Z",
+      "feePolicyVersion": 2,
+      "budgetVersion": 1,
+      "stakingVersion": 1
+    }
+  ]
+}

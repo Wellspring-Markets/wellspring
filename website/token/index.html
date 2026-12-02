@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151310"><title>Token details · Wellspring</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brands/wellspring-icon.png">
+  <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/token/detail.css"><link rel="stylesheet" href="/edition/edition.css">
+  <link rel="stylesheet" href="/app/shell.css">
+  <script defer src="/assets/vendor/motion-12.23.24.js"></script>
+  <script type="module" src="/app/shell.js"></script>
+  <script type="module" src="/token/app.js"></script>
+  <link rel="stylesheet" href="/app/select.css">
+  <script type="module" src="/app/select.js"></script>
+  <link rel="stylesheet" href="/app/nav.css">
+</head>
+<body><div class="shell">
+  <header class="app-bar" data-section="token"></header>
+  <main>
+    <section class="market-banner" aria-labelledby="name">
+      <div class="identity-row"><div class="identity"><div class="token-icon" aria-hidden="true"><span id="logo-initial"></span><img id="logo" alt="" hidden referrerpolicy="no-referrer"></div>
+        <div><h1 id="name">Token details</h1><p class="ticker" id="symbol">Elysium</p></div></div><a class="back" href="/tokens/">All tokens</a></div>
+      <div class="token-meta"><a id="address" hidden></a><a id="creator" hidden></a><a id="launched" hidden></a><span id="socials"></span></div>
+      <p id="description" hidden></p>
+    </section>
+    <p id="status" role="status">Reading the Wellspring vault…</p>
+    <section id="dashboard" hidden>
+      <div class="view-tabs" role="tablist" aria-label="Token views">
+        <button type="button" role="tab" id="chart-tab" aria-controls="chart-view" aria-selected="true">Chart</button>
+        <button type="button" role="tab" id="vault-tab" aria-controls="vault-view" aria-selected="false" tabindex="-1">Vault growth</button>
+        <button type="button" role="tab" id="editions-tab" aria-controls="editions-view" aria-selected="false" tabindex="-1" hidden>Relics</button>
+        <button type="button" role="tab" id="staking-tab" aria-controls="staking-view" aria-selected="false" tabindex="-1" hidden>Staking</button>
+        <button type="button" role="tab" id="gift-tab" aria-controls="gift-view" aria-selected="false" tabindex="-1" hidden>Tithe</button>
+        <button type="button" role="tab" id="payouts-tab" aria-controls="payouts-view" aria-selected="false" tabindex="-1" hidden>Holder payouts</button>
+      </div>
+      <div id="gift-view" role="tabpanel" aria-labelledby="gift-tab" tabindex="0" hidden></div>
+      <div id="editions-view" class="edition-panel" role="tabpanel" aria-labelledby="editions-tab" tabindex="0" hidden></div>
+      <div id="payouts-view" role="tabpanel" aria-labelledby="payouts-tab" tabindex="0" hidden></div>
+      <div id="staking-view" role="tabpanel" aria-labelledby="staking-tab" tabindex="0" hidden>
+        <section class="staking-panel" aria-labelledby="staking-heading">
+          <div class="staking-overview">
+            <h2 id="staking-heading">Weekly HYPE rewards</h2>
+            <p class="chart-sub">Earn HYPE by the amount and time you stake. Each week closes Monday at 00:00 UTC.</p>
+            <dl class="staking-values">
+              <div><dt>This week’s allocation</dt><dd id="staking-current">—</dd></div>
+              <div><dt>Total staked</dt><dd id="staking-total">—</dd></div>
+            </dl>
+            <div class="staking-details">
+              <dl aria-label="Reward details">
+                <div><dt>Creator fees routed to staking</dt><dd id="staking-rate">—</dd></div>
+                <div><dt>Allocated last week</dt><dd id="staking-last">—</dd></div>
+                <div><dt>Paid to stakers last week</dt><dd id="staking-paid">—</dd></div>
+              </dl>
+              <a id="staking-contract" hidden>Staking contract</a>
+            </div>
+          </div>
+          <div class="staking-position">
+            <h3>Your stake</h3>
+            <p id="staking-hint" class="chart-sub">Sign in to see your balance and rewards.</p>
+            <button type="button" id="staking-connect">Sign in</button>
+            <div id="staking-account" hidden>
+              <div id="staking-actions">
+                <p id="staking-balances"></p>
+                <div id="staking-entry" hidden>
+                  <label for="staking-input">Token amount</label>
+                  <div class="staking-actions">
+                    <input id="staking-input" inputmode="decimal" autocomplete="off" type="text">
+                    <button type="button" id="staking-stake">Stake</button>
+                    <button type="button" id="staking-unstake">Unstake</button>
+                  </div>
+                  <small>You can unstake at any time.</small>
+                </div>
+                <div class="staking-claim" id="staking-claim-row" hidden>
+                  <strong id="staking-earned"></strong><button type="button" id="staking-claim">Claim HYPE</button>
+                </div>
+              </div>
+            </div>
+            <div id="staking-next" hidden>
+              <p id="staking-intent"></p>
+              <button type="button" id="staking-continue">Continue stake</button>
+              <button type="button" id="staking-cancel">Cancel stake</button>
+            </div>
+            <div id="staking-recovery" hidden></div>
+            <p id="staking-approval"></p>
+            <p id="staking-receipt"></p>
+            <p id="staking-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+      <div id="chart-view" role="tabpanel" aria-labelledby="chart-tab" tabindex="0">
+      <p id="history-sync" class="chart-sub" role="status"></p>
+      <div class="market-layout"><div class="market-main">
+
+        <section class="market-chart" tabindex="-1" aria-labelledby="price-heading">
+          <div class="market-chart-head"><div class="price-title"><h2 id="price-heading">Market cap</h2><strong id="market-price">…</strong><small id="market-change" hidden></small></div>
+            <div id="price-controls" role="group" aria-label="Candle interval" hidden>
+              <button data-interval="60" aria-pressed="true">1m</button><button data-interval="300" aria-pressed="false">5m</button><button data-interval="900" aria-pressed="false">15m</button><button data-interval="3600" aria-pressed="false">1h</button><button data-interval="14400" aria-pressed="false">4h</button><button data-interval="86400" aria-pressed="false">1d</button>
+            </div>
+          </div>
+          <div class="chart-switches" id="chart-switches" hidden>
+            <div role="group" aria-label="Chart metric"><button type="button" data-metric="price" aria-pressed="false">Price</button><button type="button" data-metric="cap" aria-pressed="true">Market cap</button></div>
+            <div role="group" aria-label="Chart currency"><button type="button" data-currency="HYPE" aria-pressed="false">HYPE</button><button type="button" data-currency="USD" aria-pressed="true">USD</button></div>
+          </div>
+          <div id="price-readout" hidden></div>
+          <p id="price-status" role="status">Loading market trades…</p>
+          <div id="price-plot" tabindex="0" role="group" aria-label="Price candles and HYPE volume. Use the left and right arrow keys to inspect candles, and Enter to show its trades." hidden></div>
+          <div id="volume-label" role="group" aria-label="Volume legend" hidden><span><span id="volume-caption">Total volume</span> <strong id="volume-readout"></strong></span></div>
+          <div class="market-chart-foot" id="price-foot" hidden>
+            <span id="price-scale-unit"></span><span id="trade-count"></span><span id="marker-key" hidden>▲ Vault buy</span>
+            <label>History <select id="price-range"><option value="0">All</option><option value="1">1H</option><option value="24">24H</option></select></label>
+          </div>
+          <p class="chart-sub">TradingView Lightweight Charts™ · Copyright © 2025 <a href="https://www.tradingview.com/">TradingView, Inc.</a></p>
+          <div id="price-buys" class="buy-detail"></div>
+        </section>
+        <section class="trade-feed" aria-labelledby="feed-heading">
+          <div class="feed-head"><h2 id="feed-heading">Recent trades</h2>
+            <button type="button" id="feed-back" hidden>Back to full feed</button></div>
+          <p id="feed-window" role="status" hidden></p>
+          <p class="feed-basis">Amounts exchanged with the pool. USD uses the historical HYPE rate.</p>
+          <dl id="candle-summary" aria-label="Volume for the selected candle" hidden></dl>
+          <div class="chart-switches feed-switches"><div id="feed-filters" role="group" aria-label="Filter recent trades">
+            <button type="button" data-filter="all" aria-pressed="true">All trades</button>
+            <button type="button" data-filter="buy" aria-pressed="false">Buys</button>
+            <button type="button" data-filter="sell" aria-pressed="false">Sells</button>
+            <button type="button" data-filter="vault" aria-pressed="false">Vault buys</button>
+          </div></div>
+          <p id="feed-status" role="status">Loading trades…</p>
+          <div id="feed-scroll" tabindex="0" role="region" aria-label="Recent trades, newest first" hidden>
+            <table aria-labelledby="feed-heading"><thead><tr>
+              <th scope="col">Time <small>UTC</small></th><th scope="col">Side</th>
+              <th scope="col">HYPE</th><th scope="col" title="Estimated using the last completed hourly HYPE/USD close before the swap">USD <small>est.</small></th>
+            </tr></thead><tbody id="feed-rows"></tbody></table>
+          </div>
+          <button type="button" id="feed-more" hidden>Show more trades</button>
+        </section>
+      </div>
+      <aside class="market-rail"><section class="market-side swap-panel" aria-label="Trade token">
+        <div class="swap-head"><h2>Trade</h2><a id="trade" target="_blank" rel="noopener noreferrer" hidden><svg aria-hidden="true" viewBox="0 0 50 37" width="18" height="14"><path fill="currentColor" transform="translate(-4 44.478) scale(.1 -.1)" d="M40 340 l0 -79 67 -3 67 -3 -67 -53 c-60 -48 -67 -58 -67 -88 l0 -35 57 3 57 3 35 60 36 60 3 -62 c3 -62 3 -63 32 -63 29 0 29 1 32 62 l3 62 35 -59 35 -60 58 -3 57 -3 0 34 c0 30 -8 40 -71 90 l-72 57 72 0 71 0 0 80 0 80 -43 0 c-36 0 -50 -7 -95 -46 l-52 -46 0 46 c0 44 -1 46 -30 46 -29 0 -30 -2 -30 -46 l0 -46 -54 46 c-44 39 -60 46 -95 46 l-41 0 0 -80z"/></svg>View on Montra</a></div>
+        <p id="pair"></p>
+        <fieldset class="swap-inputs" id="swap-inputs" disabled>
+          <div class="swap-tabs" role="group" aria-label="Trade direction"><button type="button" data-side="buy" aria-pressed="true">Buy</button><button type="button" data-side="sell" aria-pressed="false">Sell</button></div>
+          <div class="swap-amount"><label for="swap-amount">You pay</label><div><input id="swap-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.0" maxlength="80"><strong id="swap-unit">HYPE</strong></div></div>
+          <div id="swap-quick" class="swap-options" role="group" aria-label="Quick amounts"></div>
+          <p id="swap-balance"></p>
+          <div class="swap-slippage"><label for="swap-slip">Slippage tolerance</label><select id="swap-slip"><option value="50">0.5%</option><option value="100" selected>1%</option><option value="300">3%</option></select></div>
+        </fieldset>
+        <dl class="swap-quote"><div><dt>Estimated receive</dt><dd id="swap-out">—</dd></div><div><dt>Minimum receive</dt><dd id="swap-min">—</dd></div></dl>
+        <button type="button" class="swap-submit" id="swap-submit" disabled>Enter an amount</button>
+        <p id="swap-status" role="status"></p><p id="swap-tracking-status" role="status"></p>
+        <p id="swap-receipt"></p><div id="swap-recovery" hidden></div>
+      </section>
+      <section class="market-side market-facts"><h2>Market details</h2><dl class="market-stats"><div><dt id="change-label">24h change</dt><dd id="change">…</dd></div><div><dt>24h volume</dt><dd id="volume">…</dd></div><div><dt>Total supply</dt><dd id="supply">…</dd></div></dl></section>
+      <section class="market-side vault-summary" aria-labelledby="vault-heading"><h2 id="vault-heading">Token vault</h2>
+      <div class="metrics">
+        <div><h2>Reserve held</h2><strong id="held"></strong><progress id="progress" aria-label="Reserve target completion" max="100"></progress><small id="target"></small></div>
+        <div><h2>Locked liquidity</h2><strong id="position"></strong><small id="paired"></small><small class="unit-detail" id="units"></small></div>
+        <div><h2>Vault cycles</h2><strong id="count"></strong><small>Completed on Elysium</small></div>
+      </div></section></aside></div>
+      </div>
+      <div id="vault-view" role="tabpanel" aria-labelledby="vault-tab" tabindex="0" hidden>
+      <section id="liquidity-budget" class="chart-card" aria-labelledby="budget-heading" hidden>
+        <h2 id="budget-heading">Creator liquidity budget</h2>
+        <p class="chart-sub" id="budget-status" role="status">Reading budget…</p>
+        <dl id="budget-facts" hidden>
+          <div><dt>Added to the pool</dt><dd id="budget-contributed"></dd></div>
+          <div><dt>Lifetime cap</dt><dd id="budget-cap"></dd></div>
+          <div><dt>Remaining</dt><dd id="budget-remaining"></dd></div>
+          <div><dt>Waiting for a cycle</dt><dd id="budget-queued"></dd></div>
+        </dl>
+        <a id="budget-receipt" hidden>Latest contribution</a>
+        <a id="budget-contract" hidden>Budget contract</a>
+      </section>
+      <section class="chart-card cycle-progress" aria-labelledby="cycle-heading">
+        <div class="cycle-progress-head"><h2 id="cycle-heading">Next vault cycle</h2><strong id="cycle-amount">—</strong></div>
+        <progress id="cycle-meter" aria-labelledby="cycle-heading" max="100" hidden></progress>
+        <p id="cycle-status" class="chart-sub" role="status">Checking vault fees…</p>
+      </section>
+      <section class="chart-card vault-history" aria-labelledby="growth-heading">
+          <h2 id="growth-heading">Vault growth</h2><p class="chart-sub">Reserve holdings and locked position size since launch.</p>
+          <p id="growth-status" role="status">Loading vault history…</p>
+          <div id="growth-plot" class="plot" hidden></div>
+          <div id="growth-selection" class="chart-bar" hidden>
+            <label>Vault cycle <select id="chart-cycle"></select></label><a id="chart-receipt" class="explorer-link">Explorer</a>
+          </div>
+          <p class="chart-readout" id="growth-readout" aria-live="polite"></p>
+      </section>
+      <section class="chart-card deposit-impact" id="deposit-impact" aria-labelledby="impact-title" hidden>
+        <h2 id="impact-title">Cycle deposit</h2>
+        <p id="impact-units"></p><p id="impact-assets" class="chart-sub"></p>
+        <p id="impact-example" role="status"></p>
+        <dl id="impact-values" hidden>
+          <div><dt>Without deposit</dt><dd id="impact-without"></dd></div>
+          <div><dt>With deposit</dt><dd id="impact-with"></dd></div>
+          <div><dt>Difference</dt><dd id="impact-delta"></dd></div>
+        </dl>
+        <div class="chart-bar"><a id="impact-share">Copy cycle link</a><a id="impact-receipt" class="explorer-link" target="_blank" rel="noopener noreferrer">Explorer</a></div>
+      </section>
+      <section class="flow">
+        <div class="flow-copy"><h2>Fee flow</h2><p id="cycle-label">Reading cycle receipts…</p><strong id="claim"></strong><small id="claim-caption" hidden>Creator fees claimed</small>
+          <dl id="allocation" hidden><div><dt>Reserve purchase</dt><dd id="refill"></dd></div><div><dt>Pool token purchase</dt><dd id="buy"></dd></div><div><dt>Pool settlement</dt><dd id="deposit"></dd></div></dl>
+        </div>
+        <div id="diagram"></div>
+      </section>
+      <section class="ledger"><h2>Recent vault cycles</h2><p id="history-status" role="status"></p>
+        <div id="receipts"></div>
+      </section>
+      </div>
+      <footer><span id="snapshot"></span><a id="vault-link" class="explorer-link" aria-label="Contract: view vault on Elysium Explorer" title="View vault contract on Elysium Explorer">Contract</a></footer>
+    </section>
+    <button type="button" id="refresh" hidden>Refresh data</button>
+    <noscript>Enable JavaScript to read this vault on Elysium.</noscript>
+  </main>
+</div></body></html>

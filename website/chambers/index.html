@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151310">
+  <title>Launch Chamber · Wellspring</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="icon" type="image/png" href="/assets/brands/wellspring-icon.png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/app/shell.css">
+  <link rel="stylesheet" href="/app/nav.css">
+  <link rel="stylesheet" href="/chambers/chambers.css">
+  <script type="module" src="/app/shell.js"></script>
+</head>
+<body>
+<a class="skip" href="#chamber">Skip to Launch Chamber</a>
+<div class="shell">
+<header class="app-bar" data-section="launch"></header>
+<div class="chambers-workspace">
+<main id="chamber" aria-label="Launch Chamber">
+<div class="bench"><section class="instrument" aria-label="Interactive vault painting">
+<div id="scene" role="img" aria-label="A spring painted in terracotta on black glaze"></div>
+<div id="shade" aria-hidden="true"></div>
+<div id="paint-kit" role="region" aria-labelledby="kit-title" hidden><div class="kit-heading"><h2 id="kit-title" tabindex="-1"></h2><button id="close-kit" aria-label="Close editor">Done</button></div><div id="fields"></div></div>
+<div class="stagefoot"><div class="legend"><span id="model-label">Untitled token</span><small id="model-sub">HYPE · Liquidity vault</small></div><div class="paint-tools" aria-label="Edit painting"><button data-open="name">Identity</button><button data-open="pair">Market</button><button data-open="route">Fees</button></div></div>
+</section><aside class="editor" aria-label="Launch checklist"><div class="ledger-head"><h2>Launch checklist</h2><div id="progress-text"></div><div id="progress-meter" aria-hidden="true"></div></div><div class="editbody"><ul class="review-list" id="checks"></ul></div><div class="actionbar"><span id="save-status" role="status"></span><button id="save" class="primary">Review launch</button></div></aside></div>
+<section id="custom-chambers" aria-labelledby="custom-title" hidden>
+  <h2 id="custom-title" tabindex="-1">Custom Chambers</h2>
+  <div id="chamber-layout"><div id="chamber-options"></div><div id="chamber-settings"></div></div>
+</section>
+</main><dialog id="checkout" aria-labelledby="checkout-title">
+<div class="kit-heading"><h2 id="checkout-title">Review launch</h2><button type="button" id="return-studio" class="studio-action">Close</button></div>
+<dl id="terms"></dl><p id="wallet-status" role="status"></p><div id="receipt-links"></div><button id="authorize" class="primary">Check with wallet</button></dialog>
+</div></div>
+<script src="/assets/vendor/motion-12.23.24.js"></script><script type="module" src="/chambers/app.js"></script></body></html>

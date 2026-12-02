@@ -1,0 +1,81 @@
+{
+  "chainId": 99901,
+  "factory": "0x252DDF12538FF57A624EB20EAa58D85c682a2FbE",
+  "montraFactory": "0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15",
+  "feePolicyVersion": 2,
+  "budgetVersion": 1,
+  "stakingVersion": 1,
+  "configId": 1,
+  "creatorConfigId": 2,
+  "block": 13897202,
+  "blockHash": "0xd596d5ac4ff12a90a0b2e1e7fc242e1a4800beb76c90c007ac25286d9988c518",
+  "timestamp": "2026-11-30T18:49:52.000Z",
+  "runtimeHash": "0x00f2dd0e820533fa18e84725f6c3d0ab3563bb8b25d9654a9ac5c756740fa3fb",
+  "chamberVersion": 1,
+  "chamberKinds": [
+    1,
+    2
+  ],
+  "registry": "0x0a0A8e47f94f9DA183C78AAeE367D16371D25710",
+  "stakingPools": "0xEb469Cf5ccC27EBc62B41E3Aefd5dB3c374c0E56",
+  "editionFactory": "0x8F7Ac255E1BA5507E132EbA54114F899245293a0",
+  "giftVerifier": "0xe4E48A3fC46Bb081da75494B6B289cF0CF460065",
+  "giftFactory": "0x9d5594d0c7443725152fCf7A7bf2E781d6e985cF",
+  "previousFactories": [
+    {
+      "chainId": 99901,
+      "factory": "0x81D60De510975667cAA28802a3039234d85295C1",
+      "montraFactory": "0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15",
+      "configId": 0,
+      "block": 11206176,
+      "blockHash": "0xa3fc11c072ea4f97f174fda2f9e95d0d1485aa2b8b747fcc9854b450290d8bd4",
+      "timestamp": "2026-11-26T20:55:17.000Z",
+      "runtimeHash": "0x9ce2898a8418c017898cd36895bf8ab48d7fa96f49b8e80d62b1c5181d3deded"
+    },
+    {
+      "chainId": 99901,
+      "factory": "0x061918e72b8B026269403BeD37875eb68044Dfc7",
+      "montraFactory": "0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15",
+      "feePolicyVersion": 2,
+      "configId": 1,
+      "creatorConfigId": 2,
+      "block": 13161347,
+      "blockHash": "0x32833f8302e5765463f6b721ba02e1e8c1dd0f8175ead6f82834c8b93a4ff4f5",
+      "timestamp": "2026-11-29T20:39:55.000Z",
+      "runtimeHash": "0x2c5f37f55b8ff0ef5a0f5eaf80c6df107fd2615a8cfa8e408615fccf90f5a032"
+    },
+    {
+      "chainId": 99901,
+      "factory": "0xF76863e2dFcF4F65A9d420BB5bCA62f826AF9948",
+      "montraFactory": "0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15",
+      "feePolicyVersion": 2,
+      "budgetVersion": 1,
+      "configId": 1,
+      "creatorConfigId": 2,
+      "block": 13294161,
+      "blockHash": "0x177cd2f27de9efae10727ccec67eaa2bf840cf8138b25e024d2949394a714e0e",
+      "timestamp": "2026-11-30T00:42:29.000Z",
+      "runtimeHash": "0x286151e0d44f7513aa4363474b73820f0bd64513fb0a0df962674be23443f1a6"
+    },
+    {
+      "chainId": 99901,
+      "factory": "0x44b7969a12083f086e93D6c7De5B90d75bCb1b1B",
+      "montraFactory": "0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15",
+      "feePolicyVersion": 2,
+      "budgetVersion": 1,
+      "stakingVersion": 1,
+      "configId": 1,
+      "creatorConfigId": 2,
+      "block": 13310690,
+      "blockHash": "0x813fee56553167ae0b71ae0e3801628d2a8cb3d44e38194b2c9c2dd5594532eb",
+      "timestamp": "2026-11-30T01:12:45.000Z",
+      "runtimeHash": "0xbddd64d30121fa081a459ab507eea958c67c6ab2d0d6217bf21e4fe581bf5910"
+    }
+  ],
+  "adapterPin": {
+    "address": "0x9d5594d0c7443725152fCf7A7bf2E781d6e985cF",
+    "block": 13897168,
+    "blockHash": "0x3fde276d5404afaa2c2e073f891b5e8251c5cde17f9e8a4be3837975adf6d46a",
+    "runtimeHash": "0xc8ee2571a7d494693d1a766d8cd6c11084d7aec0aa979fffcf93d8e2b343c2f0"
+  }
+}

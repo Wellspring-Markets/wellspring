@@ -1,0 +1,15 @@
+name: Contributor checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: npm run verify:release -- fast
+      - run: python3 scripts/verify-public-scope.py

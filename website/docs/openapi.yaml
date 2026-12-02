@@ -1,0 +1,162 @@
+openapi: 3.0.3
+info:
+  title: Market data API
+  version: '1.0'
+  description: |
+    Read market data from Wellspring without a wallet or API key. Use the directory request to list tokens or add a lowercase token address to fetch its swap and cycle history.
+
+    # Make your first API request
+
+    ```sh
+    curl --fail 'https://wellspring.sh/api/markets'
+    ```
+
+    Read `tokens` for the directory and `asOf` for its snapshot time in Unix milliseconds. For a token chart, `time` and `launchTime` are in Unix seconds. [See both requests and response examples](#tag/Market-data/operation/getMarkets) or [download the OpenAPI definition](/docs/openapi.yaml).
+servers:
+  - url: https://wellspring.sh
+tags:
+  - name: Market data
+    description: Read the directory or the swap and cycle history of a Wellspring launch.
+paths:
+  /api/markets:
+    get:
+      tags: [Market data]
+      operationId: getMarkets
+      summary: Read market data
+      description: |
+        Omit `address` for the directory. Supply a Wellspring-launched token address for its chart snapshot. A featured external token can appear in the directory even when it has no Wellspring chart. Responses are cached. Use the returned block number to identify the snapshot.
+      parameters:
+        - name: address
+          in: query
+          description: Lowercase token contract address on Elysium.
+          schema: { type: string, pattern: '^0x[a-f0-9]{40}$' }
+          example: '0x3333333333333333333333333333333333333333'
+      x-codeSamples:
+        - lang: Shell
+          label: List markets
+          source: |
+            curl --fail 'https://wellspring.sh/api/markets'
+        - lang: Shell
+          label: Read chart
+          source: |
+            curl --fail "https://wellspring.sh/api/markets?address=$TOKEN"
+      responses:
+        '200':
+          description: A directory when the address is omitted, or a chart snapshot when it is supplied. Examples use illustrative values.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/Directory'
+                  - $ref: '#/components/schemas/Chart'
+              examples:
+                directory:
+                  summary: Market directory
+                  value:
+                    block: 13000000
+                    asOf: 1796000000000
+                    count: 1
+                    tokens:
+                      - address: '0x3333333333333333333333333333333333333333'
+                        name: test
+                        symbol: test
+                        price: 0.000000042
+                        supply: 1000000000
+                        cycles: '0'
+                        held: '0'
+                        volume: '0'
+                        opening: true
+                        order: 13000000
+                chart:
+                  summary: Chart at launch
+                  value:
+                    address: '0x3333333333333333333333333333333333333333'
+                    manager: '0x1111111111111111111111111111111111111111'
+                    vault: '0x2222222222222222222222222222222222222222'
+                    poolId: '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+                    block: 13000000
+                    hash: '0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+                    time: 1796000000
+                    launchTime: 1796000000
+                    name: test
+                    symbol: test
+                    price: 0.000000042
+                    supply: 1000000000
+                    cycles: []
+                    points: []
+        '400':
+          description: The address is empty, mixed-case or malformed.
+        '404':
+          description: No Wellspring vault was found for this address.
+        '405':
+          description: The endpoint accepts GET requests only.
+        '503':
+          description: Market data is temporarily unavailable. Retry later.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: { type: string, example: Market data temporarily unavailable }
+components:
+  schemas:
+    Directory:
+      type: object
+      required: [block, asOf, count, tokens]
+      properties:
+        block: { type: integer, description: Elysium block used for the directory. }
+        asOf: { type: integer, format: int64, description: Snapshot time in Unix milliseconds. }
+        count: { type: integer, description: Number of listed tokens. }
+        tokens:
+          type: array
+          items:
+            type: object
+            required: [address, name, symbol]
+            properties:
+              address: { type: string }
+              name: { type: string }
+              symbol: { type: string }
+              logo: { type: string, nullable: true }
+              price: { type: number, nullable: true, description: HYPE per token. }
+              supply: { type: number, nullable: true, description: Total supply in whole-token units. }
+              change: { type: number, nullable: true, description: Percentage change over 24 hours or since launch. }
+              opening: { type: boolean, description: True when the change uses the opening price. }
+              volume: { type: string, nullable: true, description: HYPE volume in wei over the last 24 hours. }
+              cycles: { type: string, description: Completed vault cycles. }
+              held: { type: string, description: Reserve balance in token base units. }
+              order: { type: integer, description: Block used for launch ordering. }
+              samples: { type: array, items: { type: number, nullable: true }, description: Sampled prices for the market sparkline. }
+    Chart:
+      type: object
+      required: [address, block, time, launchTime, cycles, points]
+      properties:
+        address: { type: string, description: Token contract address. }
+        manager: { type: string, description: Pool manager contract address. }
+        poolId: { type: string }
+        vault: { type: string, description: Token vault address. }
+        name: { type: string }
+        symbol: { type: string }
+        block: { type: integer }
+        hash: { type: string, description: Block hash for the snapshot. }
+        time: { type: integer, description: Snapshot block timestamp in Unix seconds. }
+        launchTime: { type: integer, description: Launch timestamp in Unix seconds. }
+        supply: { type: number, description: Total supply in whole-token units. }
+        price: { type: number, description: Pool price in HYPE per token at the snapshot block. }
+        cycles:
+          type: array
+          description: Vault cycle event logs in chain order.
+          items: { type: object, additionalProperties: true }
+        points:
+          type: array
+          description: One entry per swap in chain order. An empty array means no swaps were recorded.
+          items:
+            type: object
+            properties:
+              time: { type: integer, description: Swap timestamp in Unix seconds. }
+              before: { type: number, nullable: true, description: Price in HYPE per token before the swap. }
+              price: { type: number, description: Price in HYPE per token after the swap. }
+              volume: { type: string, description: Absolute HYPE amount in wei. One HYPE is 10¹⁸ wei. }
+              isBuy: { type: boolean, description: True for a token buy and false for a sell. }
+              sender: { type: string, description: Swap sender reported by the pool. }
+              transactionHash: { type: string }
+              index: { type: integer, description: Log index within its block. }
