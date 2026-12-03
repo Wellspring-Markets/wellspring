@@ -1,28 +1,31 @@
 # Wellspring
 
-Wellspring is a lab for token design on Montra Markets on Elysium. Creators build Chambers to determine how a token uses trading fees. See the [release record](docs/releases.md) for the deployed V5 factory and evidence.
+Run a token launch on a local copy of Elysium, then trace how a Chamber allocates the creator’s trading income. The example uses Montra Markets and the existing Wellspring V5 launch factory.
 
-## Build and test
+The repository includes the web app, SDK and Chamber contracts. It omits the launch factory, vault and creator budget implementations. You can experiment with the existing protocol on a fork. To deploy an independent protocol, you’d need to supply those missing contracts. See [what you can verify](docs/releases.md).
 
-Install Git, Node 24, npm and Foundry Anvil. Run these commands from a fresh clone.
+## Run the local studio
+
+Install Git, Node 24, npm and Foundry Anvil. The preview needs access to Elysium’s historical state. Use the preview’s test accounts and funds. **The standalone website connects to mainnet and attributes launches to Wellspring.**
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 npm test
 npm run check:website
+npm run preview:chambers
 ```
 
-Run `npm run preview:chambers` to start the studio on a disposable local fork. The preview uses test funds and needs an Elysium archive RPC for its pinned block. Open [the local studio](http://127.0.0.1:4278/launch/?chamber=choose). The [fork guide](docs/combined-chambers.md) describes the seeded Relics example.
+Wait for `Ready`. Open the printed studio link to design a Chamber, or the `Seeded` link to inspect Iris and its numbered Relics. Stop with Ctrl+C. The [walkthrough](docs/combined-chambers.md) shows where to change the example.
 
-## Follow a fee
+## Follow 10 HYPE
 
-Suppose a creator earns 10 HYPE, reserves 2 for liquidity and 1 for staking, and dedicates 50% to Tithe. Tithe receives 3.5 HYPE. The creator retains the remaining 3.5 HYPE. See [Chamber funding](contracts/VoluntaryChamberFunding.sol) and the [Tithe contract](contracts/GiftChamber.sol). The Wellspring launch factory, vault and creator budget implementations are excluded.
+A creator earns 10 HYPE and reserves 2 for liquidity and 1 for staking. That leaves 7 HYPE. With a 50% dedication to Tithe, the Chamber receives 3.5 HYPE and the creator keeps 3.5 HYPE.
 
-The [glossary](GLOSSARY.md) explains Tithe and Relics. Their historical ABI names are Gift and Edition. Start at the [SDK](sdk/index.mjs), [keeper planner](keeper/plan.mjs) or [Launch Chamber source](website/chambers/) to trace an individual operation.
+Trace the split in [voluntary funding](contracts/VoluntaryChamberFunding.sol) and the [Tithe contract](contracts/GiftChamber.sol). In the contract interfaces, Gift means Tithe and Edition means Relics. See the [glossary](GLOSSARY.md) for the other terms.
 
-See [contributing](CONTRIBUTING.md), [verification](docs/release-verification.md), [the code license](LICENSE) and [third-party notices](THIRD_PARTY.md).
+## Adapt the app
 
-## Independent deployments
+Start with the [Launch Chamber](website/chambers/), [SDK](sdk/index.mjs) or [keeper planner](keeper/plan.mjs). The keeper endpoint is disabled. Before connecting your app to a live network, review the [builder attribution](website/launch/transaction.js), [factory addresses](ops/elysium-mainnet.json), site metadata and OpenAPI server URL. Keep signing keys, databases and holder reports outside Git.
 
-The shipped website targets Elysium mainnet and applies the Wellspring Montra builder code in [the launch path](website/launch/transaction.js). Before deploying a fork, review that code, the public factory manifest, the site metadata and the OpenAPI server URL. The local Chamber preview uses a disposable fork. Store signing inputs, local databases and holder reports outside Git.
+[Contribute](CONTRIBUTING.md) · [Run release checks](docs/release-verification.md) · [Report a security concern](SECURITY.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)

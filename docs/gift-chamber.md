@@ -1,4 +1,6 @@
-# Wellspring Gift Chamber
+# Tithe
+
+The contracts and SDK call this Chamber Gift.
 
 A creator chooses an X account and a fixed share of available creator HYPE during launch. The Gift stores the resolved account ID and the handle observed at lookup. The V5 launch receipt binds the token, creator, funding contract, Gift and dedication rate. Its seven-day acceptance window starts in that transaction. The public token page shows the actual deadline and current chain timestamp. A later handle change preserves the account's rights.
 
@@ -10,7 +12,7 @@ An existing V4 creator-fee launch can use the shared registry's voluntary attach
 
 Pending HYPE becomes credit when an attestation first designates a wallet. Later deposits credit the current wallet. A fresh proof can change that wallet after acceptance, including after day seven. Previously credited HYPE remains withdrawable by its original wallet. A failed transfer restores the credit through transaction rollback. The recipient can choose a different withdrawal destination.
 
-For a never-accepted Gift, initial proof verification closes at the exact deadline. Anyone may finalize after that point. The next deposit also finalizes if needed. Pending and future allocations permanently fund weekly holder payouts. The Gift continues accepting deposits.
+If nobody has accepted the Gift by the deadline, the contract stops accepting initial proofs. Anyone may finalize after that point. The next deposit also finalizes if needed. Pending and future allocations permanently fund weekly holder payouts. The Gift continues accepting deposits.
 
 ## Identity and proof authority
 
@@ -18,7 +20,7 @@ The Wellspring verifier signs two EIP-712 message types. At launch, a ten-minute
 
 For acceptance or wallet rotation, the recipient connects their chosen wallet, requests an instruction and publishes its exact text from the named X account. The evidence service reads the post ID from X, checks author ID, exact text, posting time and expiry, and rejects referenced posts. Text includes the wallet, Chamber, chain, stable X ID, nonce, signer generation and expiry. The service reads these values from the registered Gift. Its EIP-712 signature binds the same fields with the Chamber as verifying contract. Anyone can relay it. The contract checks the single-use sequential nonce and the current signer generation, even when the caller is a different wallet.
 
-The verifier administrator can change the signing key. Every rotation increments the generation, invalidating outstanding wallet proofs and identity lookups, even if an old key is reinstated. A compromised verifier key or administrator can misidentify an account and authorize future payouts. Already withdrawn HYPE and prior wallet credits stay with their respective owners. If the signer is unavailable, acceptance cannot proceed, while the on-chain deadline continues.
+The verifier administrator can change the signing key. Every rotation increments the generation, invalidating outstanding wallet proofs and identity lookups, even if an old key is reinstated. A compromised verifier key or administrator can misidentify an account and authorize future payouts. Already withdrawn HYPE and prior wallet credits stay with their respective owners. A signer outage blocks acceptance. The deadline still applies.
 
 The production adapter uses server-only X_BEARER_TOKEN, GIFT_SIGNER_KEY, GIFT_VERIFIER and GIFT_REGISTRY. The registry and verifier must belong to the same Elysium release. Source reads and proof signing use the configured registry and active signer. Missing configuration returns HTTP 503. The public unit tests use synthetic identities. The browser recovery fixtures and historical holder replay cover separate parts of the flow. This release does not include a complete Tithe launch fork proof or verify live X access and signer custody.
 
@@ -26,7 +28,7 @@ The production adapter uses server-only X_BEARER_TOKEN, GIFT_SIGNER_KEY, GIFT_VE
 
 The Gift contract funds Monday-based UTC epochs. The eligibility calculation starts at the later of the epoch start and the Gift deadline. It reconstructs balances from the original token launch, includes eligible token-seconds up to the weekly close, and excludes the custody and infrastructure addresses enumerated by sdk/holder-distribution.mjs. Integer largest-remainder allocation distributes every funded wei, with address order breaking ties.
 
-The Wellspring publisher is a trusted, immutable address chosen by the adapter deployment. Only it can authorize a closed epoch's root or attest to an empty week and carry that pot into the current week. It can publish an incorrect root or delay settlement. The contract limits claims to the epoch's funding, prevents repeat settlement and duplicate claims, and leaves funds in custody while the publisher is offline. Repeated zero-weight weeks can carry forward. A publisher outage or lost key requires operational recovery of that address. No creator signature is required.
+The adapter fixes the publisher address at deployment. Holders must trust that publisher. Only it can authorize a closed epoch's root or attest to an empty week and carry that pot into the current week. It can publish an incorrect root or delay settlement. The contract limits claims to the epoch's funding, prevents repeat settlement and duplicate claims, and leaves funds in custody while the publisher is offline. Repeated zero-weight weeks can carry forward. If the publisher loses access, settlement waits until it regains control of the same address. No creator signature is required.
 
 The operator and holder page both validate the original token launch receipt, replay the original transfer history against a safe weekly close, and compute the same tree. The holder page checks its reconstructed root against the published root before offering a claim. The publisher CLI also prints the individual proofs and unsigned publication calldata. No private key is required to calculate or inspect them.
 

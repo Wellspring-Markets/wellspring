@@ -1,11 +1,15 @@
 # Relics
 
-See the [local studio](combined-chambers.md) and [verification guide](release-verification.md).
+Try minting a numbered edition in the [local studio](combined-chambers.md). The [verification guide](release-verification.md) explains which checks you can run.
 
-## Rights and funding
+## What a holder owns
 
-The 18-decimal Montra token transfers to 0x000000000000000000000000000000000000dEaD. Minting requires the dead address balance to rise by the full cost. The fork checks that totalSupply does not change. Each mint creates an ERC-721 with a unique edition number and an on-chain metadata document pointing at the launch artwork. Transferring an edition settles both wallets. Redemption burns the NFT.
+To mint, the holder transfers the full token cost to `0x000000000000000000000000000000000000dEaD`. The contract checks that the balance there rose by that amount. The tokens remain in the total supply. Each mint creates a numbered ERC-721 whose metadata points to the launch artwork. A transfer settles rewards for both wallets. Redemption burns the NFT.
 
-The V5 budget applies the immutable dedication to newly available creator income after its LP and weekly staking reservations. Releasing an LP reservation also passes through the dedication. The creator may still change LP and staking budgets under their existing rules. The fixed percentage applies only to what is available. The creator can withdraw their residual to an enabled holder-payout contract. Registry discovery and the legacy V4 contract-level opt-in are described in chamber-integration.md.
+## Where the HYPE goes
 
-While open, gross dedication carries its fractional basis-point remainder between bookings. With zero outstanding editions the full Chamber deposit goes to redemption. With holders, the redemption calculation rounds down to whole wei, then rewards are divided equally into whole wei per NFT. Any leftover wei move into redemption. Redemption divides by all remaining lifetime slots, including unminted ones. The last redemption receives the full remaining pool. Future creator income stays with the creator, and past individual reward credits remain payable. The reference bBroker manual uses a buyback queue for no-holder rewards. Wellspring discloses its redemption-pool treatment in checkout.
+The creator fixes the dedication rate at launch. The V5 budget applies it after reserving income for liquidity and weekly staking. The rate also applies when a liquidity reservation is released. The creator can still adjust eligible budgets and send their remaining income to an enabled holder payout contract. See [Chamber integration](chamber-integration.md) for the V4 opt-in.
+
+While the Chamber stays open, it carries fractional units into the next booking. If no editions are outstanding, the entire deposit goes into the redemption pool. Otherwise, the Chamber rounds the redemption share down to whole wei and divides the rewards equally among outstanding editions. Any indivisible wei go into the pool.
+
+The redemption price divides the pool by all remaining slots, including unminted ones. The final redemption empties the pool. After that, the creator keeps future income and holders can still claim rewards they already earned.

@@ -8,7 +8,7 @@ mkdir -p out
 node scripts/gift-week.mjs CHAMBER VAULT ORIGINAL_TOKEN_LAUNCH_BLOCK WEEK_START > out/gift-week-review.json
 ```
 
-A successful review writes the pinned origin, binding and launch transaction hashes, funding, canonical close block and hash, transfer count and SHA-256 digest, holder allocations in wei, proofs, and settlement calldata. Use the original token launch block for V4 attachments. Keep the manifest private. V5 uses the designated publisher address. This command prepares a report without signing or broadcasting. A nonzero exit or incomplete output means the decision is unavailable.
+A successful review writes the pinned origin, binding and launch transaction hashes, funding, canonical close block and hash, transfer count and SHA-256 digest, holder allocations in wei, proofs, and settlement calldata. Use the original token launch block for V4 attachments. Keep the manifest private. V5 uses the designated publisher address. This command prepares a report without signing or broadcasting. If the command fails or the report is incomplete, stop. Do not use the partial report.
 
 The primary reconstructs token-seconds from indexed transfers and supplies the block headers. The witness recomputes each header’s canonical RLP hash and checks every height and parent link through the close hash independently read from its archive. This authenticates the bloom and timestamp before they can affect the final manifest. On every bloom-positive block the independent archive supplies the transaction list and every receipt. Each receipt and log must match its position. Both reconstructions must agree on the transfer digest, eligible interval, exclusions, total token-seconds, root and claims.
 

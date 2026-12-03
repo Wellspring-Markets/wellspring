@@ -1,6 +1,6 @@
 # Wellspring domain glossary
 
-Wellspring connects token creators, their trading markets and the people entitled to trading income.
+Use these terms when tracing a launch or a fee payment.
 
 ## Launch and market
 

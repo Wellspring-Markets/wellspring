@@ -1,5 +1,7 @@
-# Security reports
+# Report a security concern
 
-For a finding that could affect funds, transaction signing, access control or private data, use the repository’s **Security → Report a vulnerability** channel once private reporting is enabled. Include the source revision, affected factory generation, expected behavior and observed impact. Keep credentials and personal data out of reports. Public issue tracking is for ordinary bugs and feature requests.
+Open the repository’s **Security** tab and choose **Report a vulnerability** for issues involving funds, signing, access control or private data. Include the commit, factory generation, expected behavior and observed impact. Leave out credentials and personal data.
 
-Maintainers must enable and verify private reporting before inviting audits. If the private reporting button is absent, withhold sensitive details. Request a private channel without posting evidence in a public issue.
+If the button is missing, ask a maintainer for a private channel. Keep the evidence out of public issues. Maintainers should verify private reporting before inviting audits.
+
+Use public issues for ordinary bugs and feature requests.

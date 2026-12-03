@@ -28,7 +28,7 @@ function validatedRequest(body) {
   return {action,chamber,wallet,expires,postId};
 }
 
-// Both adapters pass X evidence through the same verifier. Test signers only live in the fork harness.
+// Both adapters verify the same X evidence.
 export function createGiftProofService({provider,registry,verifier,signer,lookupUser,lookupPost}) {
   const authority=new Contract(verifier,verifierAbi,provider);
   const entries=new Contract(registry,[
