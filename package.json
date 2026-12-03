@@ -13,7 +13,9 @@
     "build:website": "node scripts/build-website.mjs",
     "preview:chambers": "node local/edition-preview.mjs --both",
     "preview:edition": "node local/edition-preview.mjs",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "verify:deployed": "node deployed/verify.mjs --live",
+    "check:deployed": "node deployed/verify.mjs && node --test deployed/accounting.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.4.0",

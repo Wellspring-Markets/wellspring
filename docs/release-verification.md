@@ -9,7 +9,7 @@ npm run verify:release -- full --ref HEAD --output ../wellspring-proofs --rpc-en
 
 **Fast** compiles Solidity, checks the pinned holder bytecode, runs the complete local unit suite, compares the public network manifest and browser/function bundles to fresh builds, and verifies tracked inputs. It needs registry access or a populated npm cache for the lockfile install. The two accounting suites use a local Anvil executable without any upstream RPC. When it is unavailable the remaining unit files run separately, and the full unit suite is marked incomplete.
 
-**Full** adds package and browser checks, holder payout fork checks and archive replay. Install Chrome and Anvil. Proofs that require rebuilding the excluded implementations are outside this suite. Check the run report for failures and skipped jobs.
+**Full** adds package and browser checks, holder payout fork checks and archive replay. Install Chrome and Anvil. Run the [deployment checks](../deployed/README.md) separately to rebuild the historical contracts and compare them with the chain. Check the run report for failures and skipped jobs.
 
 Forks use the public Elysium RPC by default. To supply a private endpoint or replay credential, put `ELYSIUM_RPC_URL` and `GIFT_RECEIPTS_RPC_URL` in a private dotenv file and pass its path with `--rpc-env-file`. These two settings can also come from the process environment, which takes precedence. The second endpoint must use a different origin. Use an absolute path for `CHROME_PATH` and `PLAYWRIGHT_CHROME_CHANNEL` selects an installed channel when a path is absent.
 

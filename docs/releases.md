@@ -1,6 +1,6 @@
 # What this release lets you verify
 
-The [network manifest](../ops/elysium-mainnet.json) lists five public Wellspring launch factories on Elysium. Their SDK interfaces describe calls and events. This repository excludes the launch factory, vault and creator budget implementations and deployment receipts. You cannot rebuild those implementations or verify their deployed bytecode from this export. Public addresses, calls and events can identify operators and vaults onchain.
+The [network manifest](../ops/elysium-mainnet.json) lists five public Wellspring launch factories on Elysium. Their SDK interfaces describe calls and events. The [deployment source](../deployed/README.md) includes the launch factories, vaults and creator budgets, with separate compiler inputs for each generation. The live check reads receipts and constructor arguments from the chain without storing them in Git. Public addresses, calls and events can identify operators and vaults onchain.
 
 The [contracts directory](../contracts/) includes the Tithe and Relics Chamber factories and contracts, voluntary funding, weekly staking and holder payouts. The [verification suite](release-verification.md) checks this source and its bundles, tests selected flows and replays historical holder data. It does not attest to the code running on a hosted site or certify custody, live service settings or any deployment. Historical site copies and their original hashes are excluded.
 

@@ -2,7 +2,7 @@
 
 Run a token launch on a local copy of Elysium, then trace how a Chamber allocates the creator’s trading income. The example uses Montra Markets and the existing Wellspring V5 launch factory.
 
-The repository includes the web app, SDK and Chamber contracts. It omits the launch factory, vault and creator budget implementations. You can experiment with the existing protocol on a fork. To deploy an independent protocol, you’d need to supply those missing contracts. See [what you can verify](docs/releases.md).
+The repository includes the web app, SDK, Chamber contracts and [source for all five launch factory generations, their vaults and creator budgets](deployed/README.md). Run `npm run check:deployed` to rebuild the historical contracts and test V5 accounting locally. Run `npm run verify:deployed` to compare them with Elysium. See [what you can verify](docs/releases.md) for the limits of those checks.
 
 ## Run the local studio
 

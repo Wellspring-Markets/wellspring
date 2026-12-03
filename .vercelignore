@@ -44,3 +44,5 @@ private/
 gift-week-review*.json*
 *.env
 *.env.*
+
+deployed/
